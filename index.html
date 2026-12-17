@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zhu Yihao's Homepage</title><link rel="stylesheet" href="./style.css"></head>
+<body class="home"><header><h1>Zhu Yihao</h1>IoT student · NUIST / SETU<nav><a href="#project">Project Robot 2</a><a href="./cv/">CV</a><a href="https://github.com/Chu-qiulan/ProjectRobot2_2026">GitHub</a></nav></header>
+<main><h2>About me</h2>
+<p>I'm an IoT student at NUIST and SETU. I like working with small boards and cameras. This semester I used a camera on a robot car to see if I could get the right number to light up when it recognised a face.</p>
+<article id="project"><h2><span class="date">December 2026</span>Project Robot 2</h2>
+<p class="refs"><a href="https://www.bilibili.com/video/BV16PCBzKEZ5/">Demo video</a><a href="https://github.com/Chu-qiulan/ProjectRobot2_2026">Source code</a></p>
+<figure><img src="./robot.jpg" alt="My Tiny:bit Pro car with the K210 screen above the micro:bit" width="575" height="597"><figcaption>The K210 screen sits just above the micro:bit on my car.</figcaption></figure>
+<h3>Getting the numbers to show up</h3>
+<p>I started with the micro:bit on its own. It shows 1 when it starts. Pressing A takes it to 2, then 3, then back to 1. These are the lines in <a href="https://github.com/Chu-qiulan/ProjectRobot2_2026/blob/main/microbit_display.py">microbit_display.py</a> that handle the button.</p>
+<pre><code>if button_a.was_pressed():
+    number = number % 3 + 1
+    display.show(str(number))</code></pre>
+<h3>Connecting the camera</h3>
+<p>I added two faces for the session. The K210 does the matching and sends the face ID over UART. In the video you can see ID 2 on the camera screen and the corresponding digit on the LED display.</p>
+<h3 class="clear">Checking the hash</h3>
+<p>With a face matched, I pressed K1. The K210 calculated a SHA-256 hash of that sample and showed the first part on its screen.</p>
+<p>Two shots of the same face can give slightly different data, so I also tried the hash code with a fixed set of bytes. I got the same result twice. Changing just one byte gave me a different hash.</p>
+<p>Next time I'd move the car farther away and try the same test in a darker room.</p></article></main><footer>Zhu Yihao · December 2026</footer></body></html>
